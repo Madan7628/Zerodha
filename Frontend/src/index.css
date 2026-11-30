@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: inter;
+    src: url(./assets/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2);
+}
+
+body {
+    font-family: inter;
+}
+
+
