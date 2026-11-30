@@ -29,9 +29,7 @@ app.use(cors({
 }));
 app.use(cookieParser());
 
-app.get("/", (req, res) => {
-    res.send("Hyy madan")
-});
+
 
 // app.get("/addHoldings", async (req, res) => {
 //     let tempData = [
