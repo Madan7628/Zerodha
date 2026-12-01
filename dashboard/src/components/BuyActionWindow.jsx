@@ -14,7 +14,7 @@ const BuyActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
 
   const handleBuyClick = () => {
-    axios.post("https://zerodha-1-r50f.onrender.com/newOrder", {
+    axios.post("https://zerodha-2-t3wg.onrender.com/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,

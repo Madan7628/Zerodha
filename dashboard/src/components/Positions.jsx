@@ -6,7 +6,7 @@ import axios from "axios";
 const Positions = () => {
   const [allPositions, setAllPositions] = useState([]);
   useEffect(() => {
-    axios.get("https://zerodha-1-r50f.onrender.com/allPosition").then((res) => {
+    axios.get("https://zerodha-2-t3wg.onrender.com/allPosition").then((res) => {
       setAllPositions(res.data)
     })
   }, [])

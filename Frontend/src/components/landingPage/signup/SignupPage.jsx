@@ -34,7 +34,7 @@ const SignupPage = () => {
 
     try {
       const { data } = await axios.post(
-        "https://zerodha-1-r50f.onrender.com/signup",
+        "https://zerodha-2-t3wg.onrender.com/signup",
         {
           ...inputValue,
         },

@@ -31,7 +31,7 @@ const LoginPage = () => {
         e.preventDefault();
         try {
             const { data } = await axios.post(
-                "https://zerodha-1-r50f.onrender.com/login",
+                "https://zerodha-2-t3wg.onrender.com/login",
                 {
                     ...inputValue,
                 },
