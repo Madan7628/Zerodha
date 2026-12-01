@@ -10,7 +10,7 @@ import { VarticalGraph } from "./VarticalGraph";
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
   useEffect(() => {
-    axios.get("http://localhost:3000/allHoldings").then((res) => {
+    axios.get("https://zerodha-1-r50f.onrender.com/allHoldings").then((res) => {
       setAllHoldings(res.data);
     })
   }, []);
