@@ -42,7 +42,7 @@ const LoginPage = () => {
             if (success) {
                 handleSuccess(message);
                 setTimeout(() => {
-                    window.location.href = "http://localhost:5173";
+                    window.location.href = "https://zerodha-3-2lx3.onrender.com";
                 }, 1000);
             } else {
                 handleError(message);
