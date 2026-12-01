@@ -22,9 +22,23 @@ app.use(express.urlencoded({ extended: true }));
 const Port = process.env.PORT || 3000;
 const Mongo_URL = process.env.MONGO_URL
 
+// app.use(cors({
+//     origin: 'https://zerodha-1-r50f.onrender.com',
+//     credentials: true
+// }));
+const allowedOrigins = [
+    "https://zerodha-1-r50f.onrender.com",
+    "https://zerodha-3-2lx3.onrender.com"
+];
+
 app.use(cors({
-    origin: "http://localhost:5173",
-    // origin:"http://localhost:5174",
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
 }));
 app.use(cookieParser());
@@ -243,8 +257,8 @@ app.post("/signup", async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
 
         res.status(201).json({
@@ -293,8 +307,8 @@ app.post("/login", async (req, res) => {
 
         res.cookie("token", token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
 
         return res.status(200).json({
