@@ -43,15 +43,9 @@ const SignupPage = () => {
       const { success, message } = data;
       if (success) {
         handleSuccess(message);
+
         setTimeout(() => {
-          if (success) {
-            handleSuccess(message);
-            setTimeout(() => {
-              window.location.href = "http://localhost:5173";
-            }, 1000);
-          } else {
-            handleError(message);
-          }
+          window.location.href = "https://zerodha-3-2lx3.onrender.com";
         }, 1000);
       } else {
         handleError(message);

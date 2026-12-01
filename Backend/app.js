@@ -244,7 +244,10 @@ app.post("/signup", async (req, res) => {
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
-            return res.json({ message: "User already exists" });
+            return res.status(409).json({
+                success: false,
+                message: "User already exists"
+            });
         }
 
         const user = await User.create({
@@ -263,9 +266,13 @@ app.post("/signup", async (req, res) => {
 
         res.status(201).json({
             success: true,
-            user,
+            message: "User registered successfully",
+            user: {
+                _id: user._id,
+                email: user.email,
+                username: user.username
+            }
         });
-
     } catch (error) {
         console.log("Signup Error:", error);
 
