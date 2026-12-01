@@ -27,7 +27,7 @@ const Mongo_URL = process.env.MONGO_URL
 //     credentials: true
 // }));
 const allowedOrigins = [
-    "https://zerodha-2-t3wg.onrender.com",
+    "https://zerodha-1-r50f.onrender.com",
     "https://zerodha-3-2lx3.onrender.com"
 ];
 
